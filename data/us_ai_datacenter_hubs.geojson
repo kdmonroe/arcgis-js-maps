@@ -1,0 +1,345 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "nova",
+        "name": "Northern Virginia (Data Center Alley)",
+        "metro": "Loudoun, Prince William & Fairfax Counties, VA",
+        "state": "VA",
+        "rto": "PJM",
+        "tier": "Established Hyperscale Hub",
+        "est_load_gw": 4.9,
+        "grid_strain": "Severe",
+        "primary_power": "Dominion Energy PJM mix (nuclear, natural gas, offshore wind & solar PPA pipeline); major 500 kV transmission reinforcement underway.",
+        "notable_projects": "AWS US-East-1, Microsoft, Google, Meta, Digital Realty, QTS Ashburn & Manassas campuses",
+        "notes": "Largest data center market on Earth, concentrating ~35% of US hyperscale load in one PJM transmission pocket."
+      },
+      "geometry": { "type": "Point", "coordinates": [-77.4874, 39.0438] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "dfw",
+        "name": "Dallas-Fort Worth Corridor",
+        "metro": "Dallas, Tarrant & Ellis Counties, TX",
+        "state": "TX",
+        "rto": "ERCOT",
+        "tier": "Established Hyperscale Hub",
+        "est_load_gw": 1.8,
+        "grid_strain": "Severe",
+        "primary_power": "ERCOT West Texas wind + utility solar + battery storage paired with natural gas peaking capacity.",
+        "notable_projects": "Meta Fort Worth, Google Midlothian & Red Oak, QTS Irving, CyrusOne Carrollton",
+        "notes": "ERCOT's fastest-growing metro load center, driving multi-GW large-flexible-load interconnection requests."
+      },
+      "geometry": { "type": "Point", "coordinates": [-96.95, 32.78] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "abilene",
+        "name": "Abilene / West Texas AI Megacampus",
+        "metro": "Taylor & Shackelford Counties, TX",
+        "state": "TX",
+        "rto": "ERCOT",
+        "tier": "AI Megacampus",
+        "est_load_gw": 1.2,
+        "grid_strain": "High",
+        "primary_power": "Co-located near West Texas 345 kV wind/solar export corridors with on-site gas turbine backup.",
+        "notable_projects": "Lancium Clean Campus / Stargate AI training cluster (Crusoe, Oracle, OpenAI)",
+        "notes": "Flagship GW-scale AI training site tapping abundant West Texas renewable generation and ERCOT transmission."
+      },
+      "geometry": { "type": "Point", "coordinates": [-99.7331, 32.4487] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "phoenix",
+        "name": "Phoenix / Mesa Desert Southwest Hub",
+        "metro": "Maricopa County, AZ",
+        "state": "AZ",
+        "rto": "WECC",
+        "tier": "Established Hyperscale Hub",
+        "est_load_gw": 1.6,
+        "grid_strain": "Severe",
+        "primary_power": "Palo Verde Nuclear Generating Station (largest US nuclear plant) + desert utility solar, batteries, and gas.",
+        "notable_projects": "Meta Mesa, Google Mesa, Microsoft Goodyear & El Mirage, Apple, EdgeCore, QTS Phoenix",
+        "notes": "Rapidly approaching multi-GW utility forecasts across APS and SRP, constrained by summer peak cooling and transmission."
+      },
+      "geometry": { "type": "Point", "coordinates": [-111.8315, 33.4152] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "columbus",
+        "name": "Central Ohio / New Albany Corridor",
+        "metro": "Franklin, Licking & Delaware Counties, OH",
+        "state": "OH",
+        "rto": "PJM",
+        "tier": "Rapid Growth Corridor",
+        "est_load_gw": 1.4,
+        "grid_strain": "Severe",
+        "primary_power": "AEP Ohio PJM grid (natural gas, coal retirements, and growing Midwest wind/solar PPAs); dedicated 765/345 kV upgrades.",
+        "notable_projects": "AWS New Albany & Hilliard, Meta New Albany, Google Lancaster & Lockbourne, Microsoft Heath",
+        "notes": "AEP Ohio proposed dedicated large-load tariffs after data center queue requests exceeded existing local peak demand."
+      },
+      "geometry": { "type": "Point", "coordinates": [-82.8088, 40.0812] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "atlanta",
+        "name": "Metro Atlanta / Georgia Corridor",
+        "metro": "Fulton, Douglas, Fayette & Newton Counties, GA",
+        "state": "GA",
+        "rto": "SERC",
+        "tier": "Rapid Growth Corridor",
+        "est_load_gw": 1.5,
+        "grid_strain": "Severe",
+        "primary_power": "Georgia Power mix anchored by Plant Vogtle Units 1-4 nuclear, natural gas, and utility solar.",
+        "notable_projects": "Meta Stanton Springs, Microsoft Douglasville & Palmetto, QTS Fayetteville, Switch Lithia Springs",
+        "notes": "Explosive load growth prompted Georgia Power to accelerate generation additions and extend legacy unit timelines."
+      },
+      "geometry": { "type": "Point", "coordinates": [-84.388, 33.749] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "chicago",
+        "name": "Greater Chicago / Elk Grove Hub",
+        "metro": "Cook, DuPage & Kane Counties, IL",
+        "state": "IL",
+        "rto": "PJM",
+        "tier": "Established Hyperscale Hub",
+        "est_load_gw": 1.1,
+        "grid_strain": "High",
+        "primary_power": "ComEd PJM footprint backed by Illinois's large nuclear fleet (Braidwood, Byron, Dresden, LaSalle) + Midwest wind.",
+        "notable_projects": "Microsoft Elk Grove Village & Hoffman Estates, Meta DeKalb, Digital Realty, Prime, CloudHQ",
+        "notes": "Major fiber crossroads pairing low-carbon nuclear baseload with expanding suburban hyperscale campuses."
+      },
+      "geometry": { "type": "Point", "coordinates": [-87.9703, 42.0039] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "silicon_valley",
+        "name": "Silicon Valley / Santa Clara Hub",
+        "metro": "Santa Clara County, CA",
+        "state": "CA",
+        "rto": "CAISO",
+        "tier": "Established Hyperscale Hub",
+        "est_load_gw": 0.9,
+        "grid_strain": "High",
+        "primary_power": "Silicon Valley Power & PG&E CAISO grid (solar, battery storage, geothermal, hydro, natural gas).",
+        "notable_projects": "Equinix SV campuses, CoreSite, Digital Realty, Vantage Santa Clara",
+        "notes": "Dense AI research & low-latency inference cluster facing tight urban substation and transmission limits."
+      },
+      "geometry": { "type": "Point", "coordinates": [-121.9552, 37.3541] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "hillsboro",
+        "name": "Hillsboro / Columbia Gorge Corridor",
+        "metro": "Washington County & The Dalles, OR",
+        "state": "OR",
+        "rto": "WECC",
+        "tier": "Established Hyperscale Hub",
+        "est_load_gw": 0.85,
+        "grid_strain": "High",
+        "primary_power": "Pacific Northwest Bonneville hydropower, Columbia Basin wind, and PGE clean-energy contracts.",
+        "notable_projects": "Google The Dalles, AWS Umatilla/Boardman, QTS & Stack Hillsboro, Meta Prineville",
+        "notes": "Trans-Pacific subsea cable landing point combined with abundant Columbia River hydro corridors."
+      },
+      "geometry": { "type": "Point", "coordinates": [-122.9898, 45.5229] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "quincy",
+        "name": "Central Washington Hydro Cluster",
+        "metro": "Grant & Chelan Counties, WA",
+        "state": "WA",
+        "rto": "WECC",
+        "tier": "Established Hyperscale Hub",
+        "est_load_gw": 0.7,
+        "grid_strain": "Elevated",
+        "primary_power": "Grant County PUD hydroelectric dams (Wanapum & Priest Rapids) on the Columbia River.",
+        "notable_projects": "Microsoft Quincy & Malaga, Sabey Intergate, Vantage Quincy, Yahoo",
+        "notes": "Among the lowest-carbon, lowest-cost hyperscale clusters in North America due to direct hydro access."
+      },
+      "geometry": { "type": "Point", "coordinates": [-119.8525, 47.2343] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "central_pa",
+        "name": "Central PA / Susquehanna Nuclear Corridor",
+        "metro": "Luzerne, Dauphin & Lancaster Counties, PA",
+        "state": "PA",
+        "rto": "PJM",
+        "tier": "AI Megacampus",
+        "est_load_gw": 1.3,
+        "grid_strain": "High",
+        "primary_power": "Direct nuclear power agreements (Susquehanna Steam Electric Station & Crane Clean Energy Center / TMI Unit 1 restart).",
+        "notable_projects": "AWS Cumulus/Susquehanna campus, Microsoft Crane Clean Energy Center (TMI) 835 MW PPA, CoreWeave Lancaster",
+        "notes": "Epicenter of the nuclear-powered AI trend, testing FERC/PJM rules on behind-the-meter co-location."
+      },
+      "geometry": { "type": "Point", "coordinates": [-76.725, 40.25] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "new_carlisle",
+        "name": "Northern Indiana AI Corridor",
+        "metro": "St. Joseph & Allen Counties, IN",
+        "state": "IN",
+        "rto": "PJM",
+        "tier": "AI Megacampus",
+        "est_load_gw": 1.1,
+        "grid_strain": "High",
+        "primary_power": "Indiana Michigan Power (AEP/PJM) 345/765 kV network, Cook Nuclear Plant, and regional wind/solar.",
+        "notable_projects": "AWS Project Rainier (New Carlisle AI supercluster), Google Fort Wayne, Microsoft La Porte",
+        "notes": "Rapidly emerging Midwest gigawatt AI training corridor leveraging 765 kV transmission and flat industrial land."
+      },
+      "geometry": { "type": "Point", "coordinates": [-86.5097, 41.7056] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "des_moines",
+        "name": "Des Moines / Central Iowa Wind Hub",
+        "metro": "Polk & Dallas Counties, IA",
+        "state": "IA",
+        "rto": "MISO",
+        "tier": "Established Hyperscale Hub",
+        "est_load_gw": 0.75,
+        "grid_strain": "Elevated",
+        "primary_power": "MidAmerican Energy wind-heavy MISO grid (>60% statewide wind generation share) + regional transmission.",
+        "notable_projects": "Microsoft West Des Moines, Meta Altoona, Apple Waukee",
+        "notes": "Long-standing Midwest hyperscale hub anchored by high-capacity-factor Iowa wind farms."
+      },
+      "geometry": { "type": "Point", "coordinates": [-93.625, 41.5868] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "omaha",
+        "name": "Omaha / Council Bluffs Corridor",
+        "metro": "Sarpy County, NE & Pottawattamie County, IA",
+        "state": "NE",
+        "rto": "SPP",
+        "tier": "Rapid Growth Corridor",
+        "est_load_gw": 0.8,
+        "grid_strain": "High",
+        "primary_power": "OPPD & MidAmerican wind/solar additions plus coal-to-gas transition across SPP/MISO seam.",
+        "notable_projects": "Google Council Bluffs & Papillion, Meta Sarpy County, Fidelity",
+        "notes": "Sits on the SPP-MISO transmission seam with rapid load growth extending OPPD capacity plans."
+      },
+      "geometry": { "type": "Point", "coordinates": [-95.9345, 41.2565] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "memphis",
+        "name": "Memphis AI Supercluster",
+        "metro": "Shelby County, TN",
+        "state": "TN",
+        "rto": "TVA",
+        "tier": "AI Megacampus",
+        "est_load_gw": 0.65,
+        "grid_strain": "High",
+        "primary_power": "TVA grid (nuclear, hydro, natural gas) supplemented by rapid substation buildout, batteries, and local gas turbines.",
+        "notable_projects": "xAI Colossus GPU supercluster & Southaven/Memphis expansions",
+        "notes": "Highlighted the speed gap between AI hardware deployment and utility transmission/generation permitting."
+      },
+      "geometry": { "type": "Point", "coordinates": [-90.105, 35.068] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "richland_la",
+        "name": "Northeast Louisiana AI Megacampus",
+        "metro": "Richland Parish, LA",
+        "state": "LA",
+        "rto": "MISO",
+        "tier": "AI Megacampus",
+        "est_load_gw": 1.5,
+        "grid_strain": "Severe",
+        "primary_power": "Entergy Louisiana proposing ~2.2 GW of new combined-cycle natural gas + 1.5 GW utility solar & 500 kV lines.",
+        "notable_projects": "Meta Hyperion / Richland Parish $10B AI data center campus",
+        "notes": "One of the largest single-campus AI commitments in the US, reshaping MISO South generation planning."
+      },
+      "geometry": { "type": "Point", "coordinates": [-91.758, 32.456] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "salt_lake",
+        "name": "Salt Lake City / Silicon Slopes Hub",
+        "metro": "Salt Lake & Utah Counties, UT",
+        "state": "UT",
+        "rto": "WECC",
+        "tier": "Rapid Growth Corridor",
+        "est_load_gw": 0.65,
+        "grid_strain": "Elevated",
+        "primary_power": "Rocky Mountain Power mix integrating Utah/Wyoming wind, utility solar, geothermal, and gas.",
+        "notable_projects": "Meta Eagle Mountain, Novva West Jordan, Aligned, QTS",
+        "notes": "Key Mountain West compute node connected to major Wyoming-to-Southwest high-voltage transmission buildouts."
+      },
+      "geometry": { "type": "Point", "coordinates": [-111.98, 40.52] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "reno",
+        "name": "Reno / Tahoe Industrial Corridor",
+        "metro": "Storey & Washoe Counties, NV",
+        "state": "NV",
+        "rto": "WECC",
+        "tier": "Rapid Growth Corridor",
+        "est_load_gw": 0.7,
+        "grid_strain": "High",
+        "primary_power": "NV Energy solar + battery storage + enhanced geothermal (Fervo/Google) + gas via Greenlink transmission.",
+        "notable_projects": "Switch Tahoe Reno (Citadel), Google Storey County, Apple Reno, Vantage",
+        "notes": "Spillover market for Silicon Valley AI compute and early commercial testbed for 24/7 enhanced geothermal."
+      },
+      "geometry": { "type": "Point", "coordinates": [-119.475, 39.545] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "san_antonio",
+        "name": "San Antonio / Central Texas Hub",
+        "metro": "Bexar & Medina Counties, TX",
+        "state": "TX",
+        "rto": "ERCOT",
+        "tier": "Rapid Growth Corridor",
+        "est_load_gw": 0.75,
+        "grid_strain": "High",
+        "primary_power": "CPS Energy & ERCOT mix (South Texas Project nuclear share, solar, wind, battery storage, natural gas).",
+        "notable_projects": "Microsoft San Antonio campuses, AWS, CyrusOne, CloudHQ",
+        "notes": "Second major ERCOT corridor benefiting from South/West Texas renewable generation and fiber links."
+      },
+      "geometry": { "type": "Point", "coordinates": [-98.62, 29.44] }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "hub_id": "cheyenne",
+        "name": "Cheyenne / Wyoming Wind AI Node",
+        "metro": "Laramie County, WY",
+        "state": "WY",
+        "rto": "WECC",
+        "tier": "Rapid Growth Corridor",
+        "est_load_gw": 0.55,
+        "grid_strain": "Elevated",
+        "primary_power": "High-capacity Wyoming wind corridors, Black Hills Energy grid, and cool dry climate for free air cooling.",
+        "notable_projects": "Microsoft Cheyenne, Meta Cheyenne, NCAR-Wyoming Supercomputing Center",
+        "notes": "Growing Mountain West AI training site pairing cool ambient temperatures with top-tier wind resources."
+      },
+      "geometry": { "type": "Point", "coordinates": [-104.8202, 41.14] }
+    }
+  ]
+}
