@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer-when-downgrade">
+    <title>Power: US Grid Strain &amp; AI Data Center Corridors | ArcGIS JS Maps</title>
+
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- ArcGIS Maps SDK 5.2 (includes map-components, calcite, Selection Toolbar/List, and all modules) -->
+    <script type="module" src="https://js.arcgis.com/5.2/"></script>
+
+    <style>
+        :root {
+            --primary-color: #0078CA;
+            --primary-hover: #005e9e;
+            --accent-cyan: #38bdf8;
+            --accent-amber: #f59e0b;
+            --accent-magenta: #f43f5e;
+            --accent-emerald: #10b981;
+            --accent-violet: #a855f7;
+            --panel-bg: rgba(17, 24, 39, 0.93);
+            --panel-card: rgba(30, 41, 59, 0.85);
+            --panel-border: rgba(148, 163, 184, 0.22);
+            --text-light: #f1f5f9;
+            --text-muted: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--calcite-sans-family, "Avenir Next", "Helvetica Neue", Arial, sans-serif);
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            height: 100dvh;
+            width: 100vw;
+            overflow: hidden;
+            background: #0f172a;
+            color: var(--text-light);
+        }
+
+        .header {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.9rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+            gap: 1rem;
+            z-index: 20;
+        }
+
+        .header h1 {
+            font-size: 1.4rem;
+            margin: 0;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .back-button {
+            text-decoration: none;
+            color: white;
+            display: flex;
+            align-items: center;
+            font-weight: 500;
+            transition: opacity 0.2s ease;
+            white-space: nowrap;
+        }
+
+        .back-button:hover {
+            opacity: 0.82;
+        }
+
+        .map-container {
+            flex: 1;
+            width: 100%;
+            position: relative;
+            min-height: 0;
+        }
+
+        arcgis-map {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Collapsible dark info & analytics panel */
+        .info-panel {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            width: 348px;
+            max-height: calc(100% - 24px);
+            overflow-y: auto;
+            background: var(--panel-bg);
+            color: var(--text-light);
+            border: 1px solid var(--panel-border);
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(10px);
+            z-index: 10;
+            font-size: 0.84rem;
+            line-height: 1.45;
+        }
+
+        .info-panel summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 12px 14px;
+            font-weight: 700;
+            font-size: 0.94rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            border-bottom: 1px solid var(--panel-border);
+        }
+
+        .info-panel summary::-webkit-details-marker { display: none; }
+        .info-panel summary .chev { transition: transform 0.2s ease; color: var(--text-muted); }
+        .info-panel[open] summary .chev { transform: rotate(180deg); }
+
+        .panel-body {
+            padding: 12px 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .challenge-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: #7dd3fc;
+            background: rgba(56, 189, 248, 0.14);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 2px 8px;
+            border-radius: 4px;
+            margin-bottom: 6px;
+        }
+
+        .panel-section {
+            border-top: 1px solid var(--panel-border);
+            padding-top: 10px;
+        }
+
+        .panel-section > summary {
+            list-style: none;
+            cursor: pointer;
+            padding: 0;
+            border-bottom: none;
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 0;
+        }
+
+        .panel-section[open] > summary {
+            margin-bottom: 8px;
+        }
+
+        .control-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .scale-badge {
+            font-size: 0.68rem;
+            font-weight: 600;
+            text-transform: none;
+            letter-spacing: 0;
+            padding: 1px 6px;
+            border-radius: 4px;
+            background: rgba(16, 185, 129, 0.16);
+            color: #6ee7b7;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        /* Live selection analytics card */
+        .selection-box {
+            background: var(--panel-card);
+            border: 1px solid var(--panel-border);
+            border-radius: 8px;
+            padding: 10px 12px;
+        }
+
+        .selection-hint {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .selection-hint strong {
+            color: var(--text-light);
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .stat-tile {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid var(--panel-border);
+            border-radius: 6px;
+            padding: 8px 9px;
+        }
+
+        .stat-tile .k {
+            font-size: 0.68rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+        }
+
+        .stat-tile .v {
+            font-size: 1.05rem;
+            font-weight: 700;
+            margin-top: 2px;
+            color: var(--text-light);
+        }
+
+        .stat-tile.clean .v { color: #34d399; }
+        .stat-tile.ai .v { color: #fb7185; }
+
+        .mix-bar-wrap {
+            margin-top: 10px;
+        }
+
+        .mix-bar {
+            display: flex;
+            height: 9px;
+            border-radius: 999px;
+            overflow: hidden;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--panel-border);
+        }
+
+        .mix-seg {
+            height: 100%;
+            transition: width 0.25s ease;
+        }
+
+        .mix-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px 10px;
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: #cbd5e1;
+        }
+
+        .mix-legend span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .clear-btn {
+            margin-top: 10px;
+            width: 100%;
+            padding: 6px 10px;
+            background: rgba(244, 63, 94, 0.15);
+            color: #fda4af;
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            border-radius: 6px;
+            font-size: 0.76rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s ease;
+        }
+
+        .clear-btn:hover {
+            background: rgba(244, 63, 94, 0.28);
+        }
+
+        .corridor-select {
+            width: 100%;
+            padding: 7px 9px;
+            background: #0f172a;
+            color: var(--text-light);
+            border: 1px solid var(--panel-border);
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-family: inherit;
+        }
+
+        .note {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+
+        .note a {
+            color: #7dd3fc;
+            text-decoration: none;
+        }
+
+        .note a:hover {
+            text-decoration: underline;
+        }
+
+        .hub-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .hub-pill {
+            font-size: 0.72rem;
+            background: rgba(244, 63, 94, 0.16);
+            border: 1px solid rgba(244, 63, 94, 0.35);
+            color: #fecdd3;
+            padding: 2px 7px;
+            border-radius: 999px;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                padding: 0.65rem 0.75rem;
+                gap: 0.5rem;
+            }
+            .header h1 {
+                font-size: 0.98rem;
+            }
+            .back-button {
+                font-size: 0.85rem;
+            }
+            .info-panel {
+                top: auto;
+                bottom: 12px;
+                right: 10px;
+                left: 10px;
+                width: auto;
+                max-height: 46vh;
+            }
+        }
+    </style>
+
+    <script defer src="../shared/key-health.js"></script>
+</head>
+<body>
+    <div class="header">
+        <a href="../index.html" class="back-button">
+            <i class="fas fa-arrow-left" style="margin-right: 0.5rem;"></i> Back
+        </a>
+        <h1>Power: US Grid Strain &amp; AI Corridors</h1>
+        <div style="width: 56px;"></div>
+    </div>
+
+    <div class="map-container">
+        <arcgis-map id="map" class="calcite-mode-dark" center="-97.5, 39.0" zoom="4" popup-component-enabled>
+            <arcgis-zoom slot="top-left"></arcgis-zoom>
+            <arcgis-home slot="top-left"></arcgis-home>
+            <arcgis-selection-toolbar slot="top-left" id="selection-toolbar"></arcgis-selection-toolbar>
+            <arcgis-expand slot="bottom-left" id="selection-expand" expand-tooltip="Selected Features" expand-icon="list-check">
+                <arcgis-selection-list id="selection-list"></arcgis-selection-list>
+            </arcgis-expand>
+            <arcgis-expand slot="bottom-left" id="legend-expand" expand-tooltip="Legend" expand-icon="legend">
+                <arcgis-legend></arcgis-legend>
+            </arcgis-expand>
+        </arcgis-map>
+
+        <details class="info-panel calcite-mode-dark" id="info-panel" open>
+            <summary>
+                <span><i class="fas fa-bolt" style="color: var(--accent-amber); margin-right: 7px;"></i>US Grid &amp; AI Load Explorer</span>
+                <i class="fas fa-chevron-down chev"></i>
+            </summary>
+            <div class="panel-body">
+                <div>
+                    <span class="challenge-tag">#30DayMapChallenge &middot; Day 12: Power &middot; SDK 5.2</span>
+                    <p style="font-size: 0.81rem; color: #cbd5e1;">
+                        Explore how 20 major US hyperscale &amp; AI data center corridors intersect with extra-high-voltage (EHV) transmission lines and utility-scale power plants (&ge;20 MW).
+                    </p>
+                </div>
+
+                <!-- Live Selection Summary (SDK 5.2 SelectionManager) -->
+                <div class="selection-box" id="selection-box">
+                    <div class="control-label" style="margin-bottom: 4px;">
+                        <span><i class="fas fa-object-group" style="color: var(--accent-cyan); margin-right: 4px;"></i>Regional Selection Summary</span>
+                        <span id="sel-badge" class="scale-badge">0 selected</span>
+                    </div>
+                    <p class="selection-hint" id="sel-hint">
+                        Use the <strong>Selection Toolbar</strong> (top-left) to draw a rectangle or polygon over any corridor, or click features to compute local generation capacity, clean share, and AI hub demand.
+                    </p>
+
+                    <div id="sel-results" class="hidden">
+                        <div class="stat-grid">
+                            <div class="stat-tile">
+                                <div class="k">Power Plants</div>
+                                <div class="v" id="stat-plants">0</div>
+                                <div class="note" id="stat-gw">0.0 GW</div>
+                            </div>
+                            <div class="stat-tile clean">
+                                <div class="k">Clean / Zero-C</div>
+                                <div class="v" id="stat-clean-pct">0%</div>
+                                <div class="note" id="stat-clean-gw">0.0 GW</div>
+                            </div>
+                            <div class="stat-tile ai">
+                                <div class="k">AI Hubs Load</div>
+                                <div class="v" id="stat-ai-gw">0.0 GW</div>
+                                <div class="note" id="stat-ai-count">0 hubs</div>
+                            </div>
+                            <div class="stat-tile">
+                                <div class="k">EHV Lines</div>
+                                <div class="v" id="stat-lines">0</div>
+                                <div class="note">selected segs</div>
+                            </div>
+                        </div>
+
+                        <div class="mix-bar-wrap" id="mix-bar-wrap">
+                            <div class="mix-bar" id="mix-bar"></div>
+                            <div class="mix-legend" id="mix-legend"></div>
+                        </div>
+
+                        <div id="sel-hubs-list" class="hub-pills hidden"></div>
+
+                        <button type="button" class="clear-btn" id="clear-selection-btn">
+                            <i class="fas fa-times-circle" style="margin-right: 5px;"></i>Clear Selection
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Fuel Mix Focus (FeatureEffect) -->
+                <div class="panel-section">
+                    <div class="control-label">
+                        <span>Generation Focus (FeatureEffect)</span>
+                        <span id="symbol-scale-badge" class="scale-badge">National dots</span>
+                    </div>
+                    <calcite-segmented-control id="fuel-focus" width="full" scale="s">
+                        <calcite-segmented-control-item value="all" checked>All</calcite-segmented-control-item>
+                        <calcite-segmented-control-item value="clean">Clean</calcite-segmented-control-item>
+                        <calcite-segmented-control-item value="firm">Nuclear+Bat</calcite-segmented-control-item>
+                        <calcite-segmented-control-item value="fossil">Fossil</calcite-segmented-control-item>
+                    </calcite-segmented-control>
+                    <p class="note" id="fuel-note" style="margin-top: 6px;">
+                        Showing all utility-scale plants (&ge;20 MW). Zoom in past 1:2M to trigger SDK 5.1/5.2 scale-dependent ringed CIM symbols.
+                    </p>
+                </div>
+
+                <!-- Transmission Voltage Tier -->
+                <div class="panel-section">
+                    <div class="control-label">
+                        <span>Transmission Lines (HIFLD)</span>
+                    </div>
+                    <calcite-segmented-control id="voltage-filter" width="full" scale="s">
+                        <calcite-segmented-control-item value="345" checked>345+ kV EHV</calcite-segmented-control-item>
+                        <calcite-segmented-control-item value="230">230+ kV</calcite-segmented-control-item>
+                        <calcite-segmented-control-item value="off">Off</calcite-segmented-control-item>
+                    </calcite-segmented-control>
+                </div>
+
+                <!-- Jump to Corridor -->
+                <div class="panel-section">
+                    <div class="control-label">
+                        <span>Jump to Corridor</span>
+                    </div>
+                    <select class="corridor-select" id="corridor-select" aria-label="Jump to an AI and power corridor">
+                        <option value="us">United States Overview</option>
+                        <option value="nova">Northern Virginia (PJM Data Center Alley)</option>
+                        <option value="ercot">ERCOT Texas (DFW &amp; Abilene AI)</option>
+                        <option value="phoenix">Phoenix / Palo Verde Nuclear Corridor</option>
+                        <option value="midwest">Midwest AI Belt (OH / IN / Chicago)</option>
+                        <option value="pnw">Pacific Northwest Hydro (OR / WA)</option>
+                        <option value="southeast">Southeast (Atlanta / Memphis / NE LA)</option>
+                    </select>
+                </div>
+
+                <!-- National Context & Sources -->
+                <details class="panel-section">
+                    <summary>Sources &amp; Methodology <i class="fas fa-chevron-down chev"></i></summary>
+                    <p class="note">
+                        <strong>Power Plants:</strong> <a href="https://www.eia.gov/electricity/data/eia860/" target="_blank" rel="noopener noreferrer">U.S. EIA</a> utility-scale plants (&ge;20 MW) via public ArcGIS FeatureServer.<br>
+                        <strong>Transmission Lines:</strong> <a href="https://hifld-geoplatform.opendata.arcgis.com/" target="_blank" rel="noopener noreferrer">HIFLD</a> Electric Power Transmission Lines (&ge;230 kV).<br>
+                        <strong>AI &amp; Hyperscale Hubs:</strong> Curated educational dataset (20 corridors, ~24.7 GW active + committed load) compiled from public <a href="https://eta.lbl.gov/publications/2024-lbnl-data-center-energy-usage-report" target="_blank" rel="noopener noreferrer">LBNL</a>, <a href="https://www.epri.com/" target="_blank" rel="noopener noreferrer">EPRI</a>, CBRE market reports, and utility IRP filings; figures are corridor-level estimates.<br>
+                        <strong>SDK 5.2 Features:</strong> <code>&lt;arcgis-selection-toolbar&gt;</code>, <code>&lt;arcgis-selection-list&gt;</code>, <code>SelectionManager</code>, <code>FeatureEffect</code>, and CIM <code>alternateSymbols</code>.
+                    </p>
+                </details>
+            </div>
+        </details>
+    </div>
+
+    <script type="module">
+    function loadConfigScript(url) {
+      return new Promise(function(resolve, reject) {
+        var script = document.createElement("script");
+        script.src = url;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+
+    // Build a 24-vertex regular circle polygon ring for WebGL-safe CIMVectorMarker geometry
+    function circleRing(cx, cy, r, steps = 24) {
+      const ring = [];
+      for (let i = 0; i <= steps; i++) {
+        const a = (i / steps) * Math.PI * 2;
+        ring.push([cx + Math.cos(a) * r, cy + Math.sin(a) * r]);
+      }
+      return ring;
+    }
+
+    // Create scale-dependent CIMSymbol + alternateSymbols pair (SDK 5.1/5.2)
+    // - Zoomed out (scale > 2,000,000): compact solid dot with crisp dark outline
+    // - Zoomed in (scale <= 2,000,000): detailed concentric halo ring + bright core
+    function buildScaleDependentPlantSymbols(CIMSymbol, rgba) {
+      const [r, g, b] = rgba;
+      const primary = new CIMSymbol({
+        data: {
+          type: "CIMSymbolReference",
+          minScale: 0,
+          maxScale: 2000000,
+          symbol: {
+            type: "CIMPointSymbol",
+            symbolLayers: [{
+              type: "CIMVectorMarker",
+              enable: true,
+              size: 7.5,
+              frame: { xmin: 0, ymin: 0, xmax: 16, ymax: 16 },
+              markerGraphics: [{
+                type: "CIMMarkerGraphic",
+                geometry: { rings: [circleRing(8, 8, 6.8)] },
+                symbol: {
+                  type: "CIMPolygonSymbol",
+                  symbolLayers: [
+                    { type: "CIMSolidStroke", enable: true, width: 0.7, color: [15, 23, 42, 220] },
+                    { type: "CIMSolidFill", enable: true, color: [r, g, b, 235] }
+                  ]
+                }
+              }]
+            }]
+          }
+        }
+      });
+
+      const zoomedIn = new CIMSymbol({
+        data: {
+          type: "CIMSymbolReference",
+          minScale: 2000000,
+          maxScale: 0,
+          symbol: {
+            type: "CIMPointSymbol",
+            symbolLayers: [{
+              type: "CIMVectorMarker",
+              enable: true,
+              size: 13,
+              frame: { xmin: 0, ymin: 0, xmax: 20, ymax: 20 },
+              markerGraphics: [
+                {
+                  type: "CIMMarkerGraphic",
+                  geometry: { rings: [circleRing(10, 10, 9.2)] },
+                  symbol: {
+                    type: "CIMPolygonSymbol",
+                    symbolLayers: [
+                      { type: "CIMSolidStroke", enable: true, width: 1.5, color: [r, g, b, 245] },
+                      { type: "CIMSolidFill", enable: true, color: [r, g, b, 55] }
+                    ]
+                  }
+                },
+                {
+                  type: "CIMMarkerGraphic",
+                  geometry: { rings: [circleRing(10, 10, 4.6)] },
+                  symbol: {
+                    type: "CIMPolygonSymbol",
+                    symbolLayers: [
+                      { type: "CIMSolidStroke", enable: true, width: 1.0, color: [15, 23, 42, 255] },
+                      { type: "CIMSolidFill", enable: true, color: [r, g, b, 255] }
+                    ]
+                  }
+                }
+              ]
+            }]
+          }
+        }
+      });
+
+      return { symbol: primary, alternateSymbols: [zoomedIn] };
+    }
+
+    const FUEL_META = {
+      "Solar": { color: [250, 204, 21], hex: "#facc15", clean: true },
+      "Wind": { color: [56, 189, 248], hex: "#38bdf8", clean: true },
+      "Nuclear": { color: [192, 132, 252], hex: "#c084fc", clean: true },
+      "Battery & Storage": { color: [52, 211, 153], hex: "#34d399", clean: true },
+      "Hydro & Geothermal": { color: [45, 212, 191], hex: "#2dd4bf", clean: true },
+      "Natural Gas": { color: [251, 146, 60], hex: "#fb923c", clean: false },
+      "Coal & Oil": { color: [248, 113, 113], hex: "#f87171", clean: false },
+      "Other": { color: [148, 163, 184], hex: "#94a3b8", clean: false }
+    };
+
+    function mapFuelGroup(primSource) {
+      const s = (primSource || "").toLowerCase();
+      if (s === "solar") return "Solar";
+      if (s === "wind") return "Wind";
+      if (s === "nuclear") return "Nuclear";
+      if (s === "batteries" || s === "pumped storage") return "Battery & Storage";
+      if (s === "hydroelectric" || s === "geothermal") return "Hydro & Geothermal";
+      if (s === "natural gas") return "Natural Gas";
+      if (s === "coal" || s === "petroleum") return "Coal & Oil";
+      return "Other";
+    }
+
+    const CORRIDORS = {
+      us:        { center: [-97.5, 39.0], zoom: 4 },
+      nova:      { center: [-77.48, 39.02], zoom: 9 },
+      ercot:     { center: [-98.2, 32.5], zoom: 7 },
+      phoenix:   { center: [-112.15, 33.42], zoom: 9 },
+      midwest:   { center: [-85.4, 40.9], zoom: 7 },
+      pnw:       { center: [-121.3, 46.3], zoom: 7 },
+      southeast: { center: [-88.3, 33.7], zoom: 6 }
+    };
+
+    async function init() {
+      // Load shared config (non-fatal if unavailable; basemap falls back cleanly)
+      var baseUrl = window.location.hostname === "kdmonroe.github.io" || window.location.hostname === "kylemonroe.dev"
+        ? "/arcgis-js-maps/shared/config.js"
+        : "../shared/config.js";
+
+      try {
+        await loadConfigScript(baseUrl);
+      } catch (e) {
+        var altUrl = window.location.pathname.includes("/arcgis-js-maps/")
+          ? "../shared/config.js"
+          : "/arcgis-js-maps/shared/config.js";
+        try {
+          await loadConfigScript(altUrl);
+        } catch (e2) {
+          console.warn("shared/config.js not found; continuing with key-less basemap fallback.");
+        }
+      }
+
+      while (typeof $arcgis === "undefined") {
+        await new Promise(function(r) { setTimeout(r, 80); });
+      }
+
+      const [
+        esriConfig,
+        FeatureLayer,
+        GeoJSONLayer,
+        Basemap,
+        TileLayer,
+        CIMSymbol,
+        FeatureEffect,
+        reactiveUtils
+      ] = await $arcgis.import([
+        "@arcgis/core/config.js",
+        "@arcgis/core/layers/FeatureLayer.js",
+        "@arcgis/core/layers/GeoJSONLayer.js",
+        "@arcgis/core/Basemap.js",
+        "@arcgis/core/layers/TileLayer.js",
+        "@arcgis/core/symbols/CIMSymbol.js",
+        "@arcgis/core/layers/support/FeatureEffect.js",
+        "@arcgis/core/core/reactiveUtils.js"
+      ]);
+
+      if (window.arcgisConfig && window.arcgisConfig.apiKey) {
+        esriConfig.apiKey = window.arcgisConfig.apiKey;
+      }
+
+      // Collapse info panel automatically on narrow mobile screens
+      if (window.innerWidth <= 768) {
+        document.getElementById("info-panel").open = false;
+      }
+
+      const mapElement = document.getElementById("map");
+
+      // Resilient dark basemap with key-less fallback.
+      // Run BEFORE creating public ArcGIS Online FeatureLayers: if the API key is
+      // rejected on this origin (e.g. localhost), clearing esriConfig.apiKey prevents
+      // ArcGIS Online from rejecting public EIA/HIFLD services with "Invalid token."
+      async function pickBasemap() {
+        if (esriConfig.apiKey) {
+          const preferred = Basemap.fromId("dark-gray-vector");
+          try {
+            await preferred.load();
+            await Promise.all(preferred.baseLayers.toArray().map(function(l) { return l.load(); }));
+            return preferred;
+          } catch (err) {
+            console.warn("dark-gray-vector unavailable (API key rejected on this origin?); clearing key for public layers & using key-less Dark Gray Canvas", err);
+            esriConfig.apiKey = null;
+          }
+        }
+        return new Basemap({
+          title: "Dark Gray Canvas (key-less)",
+          baseLayers: [new TileLayer({
+            url: "https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Base/MapServer"
+          })],
+          referenceLayers: [new TileLayer({
+            url: "https://services.arcgisonline.com/arcgis/rest/services/Canvas/World_Dark_Gray_Reference/MapServer"
+          })]
+        });
+      }
+
+      mapElement.basemap = await pickBasemap();
+      await mapElement.viewOnReady();
+      const view = mapElement.view;
+
+      // ---- Layer 1: HIFLD Extra-High-Voltage Transmission Lines ----
+      const transmissionLayer = new FeatureLayer({
+        url: "https://services1.arcgis.com/Hp6G80Pky0om7QvQ/arcgis/rest/services/Electric_Power_Transmission_Lines/FeatureServer/0",
+        title: "EHV Transmission Lines (HIFLD)",
+        definitionExpression: "VOLTAGE >= 345",
+        outFields: ["VOLTAGE", "VOLT_CLASS", "OWNER", "STATUS", "TYPE", "SUB_1", "SUB_2"],
+        effect: "bloom(0.85, 0.5px, 0.15)",
+        opacity: 0.78,
+        renderer: {
+          type: "unique-value",
+          field: "VOLT_CLASS",
+          defaultSymbol: { type: "simple-line", color: [100, 116, 139, 0.55], width: 0.9 },
+          defaultLabel: "220-287 kV",
+          uniqueValueInfos: [
+            {
+              value: "735 AND ABOVE",
+              label: "735+ kV Ultra-High Voltage",
+              symbol: { type: "simple-line", color: [244, 114, 182, 0.95], width: 2.4 }
+            },
+            {
+              value: "DC",
+              label: "HVDC Intertie",
+              symbol: { type: "simple-line", color: [56, 189, 248, 0.95], width: 2.3, style: "short-dash" }
+            },
+            {
+              value: "500",
+              label: "500 kV Backbone",
+              symbol: { type: "simple-line", color: [251, 191, 36, 0.88], width: 1.8 }
+            },
+            {
+              value: "345",
+              label: "345 kV EHV",
+              symbol: { type: "simple-line", color: [245, 158, 11, 0.62], width: 1.15 }
+            },
+            {
+              value: "220-287",
+              label: "220-287 kV Regional",
+              symbol: { type: "simple-line", color: [148, 163, 184, 0.45], width: 0.8 }
+            }
+          ]
+        },
+        popupTemplate: {
+          title: "{VOLTAGE} kV Transmission Line",
+          content:
+            "<b>Voltage Class:</b> {VOLT_CLASS}<br>" +
+            "<b>Owner:</b> {OWNER}<br>" +
+            "<b>Status:</b> {STATUS} ({TYPE})<br>" +
+            "<b>Substations:</b> {SUB_1} &harr; {SUB_2}"
+        }
+      });
+
+      // ---- Layer 2: EIA Utility-Scale Power Plants with SDK 5.1/5.2 alternateSymbols ----
+      const fuelGroupExpression = `
+        var s = Lower(DefaultValue($feature.PrimSource, ""));
+        if (s == "solar") return "Solar";
+        if (s == "wind") return "Wind";
+        if (s == "nuclear") return "Nuclear";
+        if (s == "batteries" || s == "pumped storage") return "Battery & Storage";
+        if (s == "hydroelectric" || s == "geothermal") return "Hydro & Geothermal";
+        if (s == "natural gas") return "Natural Gas";
+        if (s == "coal" || s == "petroleum") return "Coal & Oil";
+        return "Other";
+      `;
+
+      const uniqueValueInfos = Object.entries(FUEL_META).map(([label, meta]) => {
+        const syms = buildScaleDependentPlantSymbols(CIMSymbol, meta.color);
+        return {
+          value: label,
+          label: label,
+          symbol: syms.symbol,
+          alternateSymbols: syms.alternateSymbols
+        };
+      });
+
+      const powerPlantsLayer = new FeatureLayer({
+        url: "https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/Power_Plants_in_the_US/FeatureServer/0",
+        title: "US Power Plants (>= 20 MW, EIA)",
+        definitionExpression: "Total_MW >= 20",
+        outFields: ["OBJECTID", "Plant_Name", "Utility_Na", "City", "State", "PrimSource", "tech_desc", "Total_MW", "Install_MW", "Bat_MW", "Nuclear_MW", "Solar_MW", "Wind_MW", "NG_MW", "Coal_MW"],
+        renderer: {
+          type: "unique-value",
+          valueExpression: fuelGroupExpression,
+          valueExpressionTitle: "Primary Energy Source",
+          uniqueValueInfos: uniqueValueInfos,
+          visualVariables: [{
+            type: "size",
+            field: "Total_MW",
+            stops: [
+              { value: 20, size: 5.5 },
+              { value: 250, size: 9.5 },
+              { value: 1000, size: 15 },
+              { value: 3000, size: 22 }
+            ]
+          }]
+        },
+        popupTemplate: {
+          title: "{Plant_Name} ({State})",
+          content:
+            "<b>Primary Source:</b> {PrimSource}<br>" +
+            "<b>Technology:</b> {tech_desc}<br>" +
+            "<b>Total Capacity:</b> {Total_MW} MW (Nameplate: {Install_MW} MW)<br>" +
+            "<b>Utility:</b> {Utility_Na}<br>" +
+            "<b>Location:</b> {City}, {State}"
+        }
+      });
+
+      // ---- Layer 3: Curated US AI & Hyperscale Data Center Corridors ----
+      const aiHubsLayer = new GeoJSONLayer({
+        url: "../data/us_ai_datacenter_hubs.geojson",
+        title: "AI & Hyperscale Data Center Hubs",
+        copyright: "Curated from LBNL, EPRI, CBRE & utility IRP filings",
+        effect: "bloom(1.1, 0.7px, 0.18)",
+        fields: [
+          { name: "hub_id", type: "string" },
+          { name: "name", type: "string" },
+          { name: "metro", type: "string" },
+          { name: "state", type: "string" },
+          { name: "rto", type: "string" },
+          { name: "tier", type: "string" },
+          { name: "est_load_gw", type: "double" },
+          { name: "grid_strain", type: "string" },
+          { name: "primary_power", type: "string" },
+          { name: "notable_projects", type: "string" },
+          { name: "notes", type: "string" }
+        ],
+        outFields: ["*"],
+        renderer: {
+          type: "unique-value",
+          field: "grid_strain",
+          uniqueValueInfos: [
+            {
+              value: "Severe",
+              label: "Severe Grid Strain",
+              symbol: {
+                type: "simple-marker",
+                style: "diamond",
+                color: [244, 63, 94, 0.85],
+                size: 16,
+                outline: { color: [255, 255, 255, 0.95], width: 2 }
+              }
+            },
+            {
+              value: "High",
+              label: "High Grid Strain",
+              symbol: {
+                type: "simple-marker",
+                style: "diamond",
+                color: [245, 158, 11, 0.85],
+                size: 14,
+                outline: { color: [255, 255, 255, 0.95], width: 1.8 }
+              }
+            },
+            {
+              value: "Elevated",
+              label: "Elevated Grid Strain",
+              symbol: {
+                type: "simple-marker",
+                style: "diamond",
+                color: [168, 85, 247, 0.85],
+                size: 12,
+                outline: { color: [255, 255, 255, 0.95], width: 1.6 }
+              }
+            }
+          ],
+          visualVariables: [{
+            type: "size",
+            field: "est_load_gw",
+            stops: [
+              { value: 0.5, size: 12 },
+              { value: 1.2, size: 17 },
+              { value: 2.5, size: 23 },
+              { value: 5.0, size: 30 }
+            ]
+          }]
+        },
+        labelingInfo: [{
+          labelExpressionInfo: {
+            expression: "$feature.name + TextFormatting.NewLine + Text($feature.est_load_gw, '0.0') + ' GW (' + $feature.rto + ')'"
+          },
+          labelPlacement: "above-right",
+          minScale: 24000000,
+          symbol: {
+            type: "text",
+            color: [248, 250, 252, 1],
+            haloColor: [15, 23, 42, 0.92],
+            haloSize: 1.8,
+            font: { size: 9, weight: "bold", family: "Avenir Next LT Pro" }
+          }
+        }],
+        popupTemplate: {
+          title: "{name} ({rto})",
+          content:
+            "<b>Estimated Active + Committed Load:</b> {est_load_gw} GW<br>" +
+            "<b>Grid Strain:</b> {grid_strain} &middot; <b>Tier:</b> {tier}<br>" +
+            "<b>Metro / Counties:</b> {metro}<br><br>" +
+            "<b>Power Supply &amp; Grid Context:</b> {primary_power}<br><br>" +
+            "<b>Notable Campuses:</b> {notable_projects}<br><br>" +
+            "<i>{notes}</i>"
+        }
+      });
+
+      mapElement.map.addMany([transmissionLayer, powerPlantsLayer, aiHubsLayer]);
+
+      let plantsLV = null;
+      view.whenLayerView(powerPlantsLayer)
+        .then(function(lv) { plantsLV = lv; })
+        .catch(function(err) { console.warn("Power plants layer view unavailable:", err); });
+
+      aiHubsLayer.load().catch(function(err) { console.error("AI hubs failed to load:", err); });
+
+      // ---- Scale badge indicating active alternateSymbols tier ----
+      const scaleBadge = document.getElementById("symbol-scale-badge");
+      reactiveUtils.watch(
+        () => view.scale,
+        (scale) => {
+          if (!scale) return;
+          if (scale <= 2000000) {
+            scaleBadge.textContent = "Metro rings (alternateSymbols)";
+            scaleBadge.style.background = "rgba(56, 189, 248, 0.18)";
+            scaleBadge.style.color = "#7dd3fc";
+            scaleBadge.style.borderColor = "rgba(56, 189, 248, 0.35)";
+          } else {
+            scaleBadge.textContent = "National dots";
+            scaleBadge.style.background = "rgba(16, 185, 129, 0.16)";
+            scaleBadge.style.color = "#6ee7b7";
+            scaleBadge.style.borderColor = "rgba(16, 185, 129, 0.3)";
+          }
+        },
+        { initial: true }
+      );
+
+      // ---- Fuel Focus (FeatureEffect) ----
+      const fuelNotes = {
+        all: "Showing all utility-scale plants (>=20 MW). Zoom in past 1:2M to trigger SDK 5.1/5.2 scale-dependent ringed CIM symbols.",
+        clean: "Highlighting zero-carbon generation & storage (solar, wind, nuclear, hydro, geothermal, batteries); fossil faded to 14%.",
+        firm: "Highlighting 24/7 nuclear baseload and grid-scale battery / pumped storage favored by hyperscale AI loads.",
+        fossil: "Highlighting natural gas, coal, and oil plants carrying regional peaking and legacy baseload capacity."
+      };
+
+      const fuelWheres = {
+        all: null,
+        clean: "PrimSource IN ('solar','wind','nuclear','hydroelectric','geothermal','batteries','pumped storage')",
+        firm: "PrimSource IN ('nuclear','batteries','pumped storage')",
+        fossil: "PrimSource IN ('natural gas','coal','petroleum')"
+      };
+
+      document.getElementById("fuel-focus").addEventListener("calciteSegmentedControlChange", function(e) {
+        const val = e.target.value;
+        document.getElementById("fuel-note").textContent = fuelNotes[val] || fuelNotes.all;
+        if (!plantsLV) return;
+        const where = fuelWheres[val];
+        if (!where) {
+          plantsLV.featureEffect = null;
+        } else {
+          plantsLV.featureEffect = new FeatureEffect({
+            filter: { where },
+            includedEffect: "bloom(1.2, 0.55px, 0.2)",
+            excludedEffect: "grayscale(100%) opacity(14%)"
+          });
+        }
+      });
+
+      // ---- Transmission Voltage Filter ----
+      document.getElementById("voltage-filter").addEventListener("calciteSegmentedControlChange", function(e) {
+        const val = e.target.value;
+        if (val === "off") {
+          transmissionLayer.visible = false;
+        } else {
+          transmissionLayer.visible = true;
+          transmissionLayer.definitionExpression = val === "230" ? "VOLTAGE >= 230" : "VOLTAGE >= 345";
+        }
+      });
+
+      // ---- Corridor Fly-To Presets ----
+      document.getElementById("corridor-select").addEventListener("change", function(e) {
+        const target = CORRIDORS[e.target.value];
+        if (target) {
+          mapElement.goTo(target, { duration: 900 });
+        }
+      });
+
+      // ---- SDK 5.2 SelectionManager -> Live Regional Analytics ----
+      const selectionManager = view.selectionManager;
+      const selBadge = document.getElementById("sel-badge");
+      const selHint = document.getElementById("sel-hint");
+      const selResults = document.getElementById("sel-results");
+      const selHubsList = document.getElementById("sel-hubs-list");
+
+      function getSelectedOids(layer) {
+        if (!selectionManager) return [];
+        try {
+          if (typeof selectionManager.getSelection === "function") {
+            const sel = selectionManager.getSelection(layer);
+            if (sel && Array.isArray(sel)) return sel;
+            if (sel && sel.objectIds) return Array.from(sel.objectIds);
+          }
+          if (selectionManager.selections) {
+            const items = typeof selectionManager.selections.toArray === "function"
+              ? selectionManager.selections.toArray()
+              : Array.from(selectionManager.selections);
+            for (const item of items) {
+              if (item && (item.source === layer || item.layer === layer)) {
+                if (item.objectIds) return Array.from(item.objectIds);
+                if (item.ids) return Array.from(item.ids);
+              }
+            }
+          }
+        } catch (err) {
+          console.warn("Could not read SelectionManager entry:", err);
+        }
+        return [];
+      }
+
+      let analysisSeq = 0;
+
+      async function updateSelectionSummary() {
+        const seq = ++analysisSeq;
+        const plantOids = getSelectedOids(powerPlantsLayer);
+        const hubOids = getSelectedOids(aiHubsLayer);
+        const lineOids = getSelectedOids(transmissionLayer);
+        const totalCount = selectionManager ? (selectionManager.count || (plantOids.length + hubOids.length + lineOids.length)) : 0;
+
+        selBadge.textContent = totalCount + " selected";
+
+        if (totalCount === 0) {
+          selHint.classList.remove("hidden");
+          selResults.classList.add("hidden");
+          return;
+        }
+
+        selHint.classList.add("hidden");
+        selResults.classList.remove("hidden");
+
+        // Query selected Power Plants & AI Hubs in parallel
+        const [plantRes, hubRes] = await Promise.all([
+          plantOids.length
+            ? powerPlantsLayer.queryFeatures({
+                objectIds: plantOids.slice(0, 2000),
+                outFields: ["PrimSource", "Total_MW"],
+                returnGeometry: false
+              }).catch(() => ({ features: [] }))
+            : Promise.resolve({ features: [] }),
+          hubOids.length
+            ? aiHubsLayer.queryFeatures({
+                objectIds: hubOids,
+                outFields: ["name", "rto", "est_load_gw"],
+                returnGeometry: false
+              }).catch(() => ({ features: [] }))
+            : Promise.resolve({ features: [] })
+        ]);
+
+        if (seq !== analysisSeq) return; // stale async response
+
+        let totalMw = 0;
+        let cleanMw = 0;
+        const byGroup = {};
+
+        for (const f of plantRes.features) {
+          const mw = Number(f.attributes.Total_MW) || 0;
+          const group = mapFuelGroup(f.attributes.PrimSource);
+          totalMw += mw;
+          if (FUEL_META[group] && FUEL_META[group].clean) cleanMw += mw;
+          byGroup[group] = (byGroup[group] || 0) + mw;
+        }
+
+        const totalGw = totalMw / 1000;
+        const cleanGw = cleanMw / 1000;
+        const cleanPct = totalMw > 0 ? Math.round((cleanMw / totalMw) * 100) : 0;
+
+        let aiGw = 0;
+        const hubNames = [];
+        for (const f of hubRes.features) {
+          aiGw += Number(f.attributes.est_load_gw) || 0;
+          hubNames.push(f.attributes.name + " (" + Number(f.attributes.est_load_gw).toFixed(1) + " GW)");
+        }
+
+        document.getElementById("stat-plants").textContent = plantOids.length.toLocaleString();
+        document.getElementById("stat-gw").textContent = totalGw.toFixed(1) + " GW capacity";
+        document.getElementById("stat-clean-pct").textContent = plantOids.length ? (cleanPct + "%") : "--";
+        document.getElementById("stat-clean-gw").textContent = cleanGw.toFixed(1) + " GW zero-C";
+        document.getElementById("stat-ai-gw").textContent = aiGw.toFixed(1) + " GW";
+        document.getElementById("stat-ai-count").textContent = hubOids.length + (hubOids.length === 1 ? " hub" : " hubs");
+        document.getElementById("stat-lines").textContent = lineOids.length.toLocaleString();
+
+        // Render stacked fuel-mix bar
+        const mixBar = document.getElementById("mix-bar");
+        const mixLegend = document.getElementById("mix-legend");
+        const mixWrap = document.getElementById("mix-bar-wrap");
+        mixBar.innerHTML = "";
+        mixLegend.innerHTML = "";
+
+        if (totalMw > 0) {
+          mixWrap.classList.remove("hidden");
+          const sorted = Object.entries(byGroup).sort((a, b) => b[1] - a[1]);
+          for (const [group, mw] of sorted) {
+            const pct = (mw / totalMw) * 100;
+            if (pct < 0.5) continue;
+            const seg = document.createElement("div");
+            seg.className = "mix-seg";
+            seg.style.width = pct.toFixed(1) + "%";
+            seg.style.background = FUEL_META[group].hex;
+            seg.title = group + ": " + (mw / 1000).toFixed(2) + " GW (" + Math.round(pct) + "%)";
+            mixBar.appendChild(seg);
+
+            const item = document.createElement("span");
+            const dot = document.createElement("i");
+            dot.className = "dot";
+            dot.style.background = FUEL_META[group].hex;
+            item.appendChild(dot);
+            item.appendChild(document.createTextNode(group + " " + Math.round(pct) + "%"));
+            mixLegend.appendChild(item);
+          }
+        } else {
+          mixWrap.classList.add("hidden");
+        }
+
+        if (hubNames.length) {
+          selHubsList.innerHTML = "";
+          hubNames.forEach(function(label) {
+            const pill = document.createElement("span");
+            pill.className = "hub-pill";
+            pill.textContent = label;
+            selHubsList.appendChild(pill);
+          });
+          selHubsList.classList.remove("hidden");
+        } else {
+          selHubsList.classList.add("hidden");
+        }
+      }
+
+      if (selectionManager) {
+        // Watch total count, updating flag, and selected OID signatures (handles same-count replacements)
+        reactiveUtils.watch(
+          () => [
+            selectionManager.count,
+            selectionManager.hasSelection,
+            selectionManager.updating,
+            getSelectedOids(powerPlantsLayer).length,
+            getSelectedOids(aiHubsLayer).join(","),
+            getSelectedOids(transmissionLayer).length
+          ],
+          () => { updateSelectionSummary(); },
+          { initial: true }
+        );
+
+        if (selectionManager.selections && typeof selectionManager.selections.on === "function") {
+          selectionManager.selections.on("change", () => { updateSelectionSummary(); });
+        }
+      }
+
+      document.getElementById("clear-selection-btn").addEventListener("click", function() {
+        if (!selectionManager) return;
+        if (typeof selectionManager.clear === "function") {
+          selectionManager.clear();
+        } else {
+          [powerPlantsLayer, aiHubsLayer, transmissionLayer].forEach(function(lyr) {
+            if (typeof selectionManager.remove === "function") {
+              const oids = getSelectedOids(lyr);
+              if (oids.length) selectionManager.remove(lyr, oids);
+            }
+          });
+        }
+        updateSelectionSummary();
+      });
+    }
+
+    init().catch(function(err) {
+      console.error("Initialization error:", err);
+    });
+    </script>
+</body>
+</html>

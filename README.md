@@ -25,6 +25,7 @@ Data sources are credited and linked within each demo.
 | [NASA PACE Earth Observation](https://kdmonroe.github.io/arcgis-js-maps/demos/nasa_pace_viewer.html) | Satellite ocean, land, and atmosphere imagery |
 | [3D LiDAR Point Cloud Explorer](https://kdmonroe.github.io/arcgis-js-maps/demos/lidar_point_cloud.html) | Classified LiDAR over Barnegat Bay, NJ (SDK 5.0) |
 | [Utopia: Fair Representation Act](https://kdmonroe.github.io/arcgis-js-maps/demos/fair_representation_act_utopia.html) | Swipe today's House districts against a proportional plan |
+| [Power: US Grid Strain & AI Corridors](https://kdmonroe.github.io/arcgis-js-maps/demos/us_power_grid_ai_corridors.html) | Explore US EHV transmission, power plants, and AI data center corridors (SDK 5.2) |
 
 ## License
 
